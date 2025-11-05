@@ -17,10 +17,10 @@ form.addEventListener("submit", function (e) {
 
   todos.push(newTodo);
   input.value = "";
-  savdAndRender();
+  saveAndRender();
 });
 
-function savdAndRender() {
+function saveAndRender() {
   localStorage.setItem("todos", JSON.stringify(todos));
   render();
 }
@@ -41,7 +41,7 @@ function render() {
 
         checkbox.addEventListener("change", () => {
             todo.completed = !todo.completed;
-            render();
+            saveAndRender();
         });
 
         const span = document.createElement("span");
@@ -63,7 +63,7 @@ function render() {
 
         delBtn.addEventListener("click", () => {
           todos = todos.filter(t => t.id !== todo.id);
-          render();
+          saveAndRender();
         });
 
         li.appendChild(left);
